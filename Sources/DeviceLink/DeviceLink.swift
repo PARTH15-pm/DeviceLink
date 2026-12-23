@@ -19,7 +19,7 @@ public struct ConnectionStateMachine: Sendable {
         case .connected:
             state = .connected
         case .connectionLost:
-            if state == .connected { state = .retrying }
+            if state == .connected { state = .disconnected }
         case .userDisconnected:
             state = .disconnected
         }
